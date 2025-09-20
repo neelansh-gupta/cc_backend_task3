@@ -1,0 +1,934 @@
+{
+	"info": {
+		"_postman_id": "e-commerce-shop-api",
+		"name": "E-Commerce Shop API",
+		"description": "Complete FastAPI e-commerce backend with authentication, inventory management, shopping cart, and order processing.\n\n## Features\n- Role-based authentication (User/Admin)\n- Product catalog with search and filters\n- Shopping cart functionality\n- Order management\n- Inventory management for admins\n- Revenue tracking\n\n## Getting Started\n1. Start the server: `uvicorn main:app --reload`\n2. Create admin user: POST /auth/create-admin\n3. Login to get access token\n4. Use token in Authorization header for protected endpoints\n\n## Base URL\n`http://localhost:8000`",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Authentication",
+			"item": [
+				{
+					"name": "Create Admin User",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/auth/create-admin",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "create-admin"]
+						},
+						"description": "Creates the default admin user (username: admin, password: admin123). Only needs to be run once."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/auth/create-admin",
+									"host": ["{{base_url}}"],
+									"path": ["auth", "create-admin"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"message\": \"Admin user created successfully\",\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n}"
+						}
+					]
+				},
+				{
+					"name": "User Signup",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"john_doe\",\n    \"password\": \"password123\",\n    \"email\": \"john@example.com\",\n    \"name\": \"John Doe\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/user/signup",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "user", "signup"]
+						},
+						"description": "Register a new user account. Returns access token upon successful registration."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"username\": \"john_doe\",\n    \"password\": \"password123\",\n    \"email\": \"john@example.com\",\n    \"name\": \"John Doe\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/auth/user/signup",
+									"host": ["{{base_url}}"],
+									"path": ["auth", "user", "signup"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n    \"token_type\": \"bearer\"\n}"
+						}
+					]
+				},
+				{
+					"name": "User Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"john_doe\",\n    \"password\": \"password123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/user/login",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "user", "login"]
+						},
+						"description": "Login as a regular user. Returns access token for accessing user endpoints."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"username\": \"john_doe\",\n    \"password\": \"password123\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/auth/user/login",
+									"host": ["{{base_url}}"],
+									"path": ["auth", "user", "login"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n    \"token_type\": \"bearer\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Admin Login",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/auth/admin/login",
+							"host": ["{{base_url}}"],
+							"path": ["auth", "admin", "login"]
+						},
+						"description": "Login as admin/shopkeeper. Returns access token for accessing admin endpoints."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "POST",
+								"header": [
+									{
+										"key": "Content-Type",
+										"value": "application/json"
+									}
+								],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"username\": \"admin\",\n    \"password\": \"admin123\"\n}"
+								},
+								"url": {
+									"raw": "{{base_url}}/auth/admin/login",
+									"host": ["{{base_url}}"],
+									"path": ["auth", "admin", "login"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"access_token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...\",\n    \"token_type\": \"bearer\"\n}"
+						}
+					]
+				}
+			],
+			"description": "Authentication endpoints for users and administrators"
+		},
+		{
+			"name": "Shop Catalogue (Public)",
+			"item": [
+				{
+					"name": "List All Items",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/shop/list?skip=0&limit=100",
+							"host": ["{{base_url}}"],
+							"path": ["shop", "list"],
+							"query": [
+								{
+									"key": "skip",
+									"value": "0",
+									"description": "Number of items to skip (pagination)"
+								},
+								{
+									"key": "limit",
+									"value": "100",
+									"description": "Maximum number of items to return"
+								}
+							]
+						},
+						"description": "Get all available items in the shop. No authentication required."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/shop/list",
+									"host": ["{{base_url}}"],
+									"path": ["shop", "list"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"name\": \"Laptop\",\n        \"description\": \"Gaming laptop\",\n        \"category\": \"Electronics\",\n        \"price\": 999.99,\n        \"image_url\": null\n    },\n    {\n        \"id\": 2,\n        \"name\": \"T-Shirt\",\n        \"description\": \"Cotton t-shirt\",\n        \"category\": \"Clothing\",\n        \"price\": 19.99,\n        \"image_url\": null\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "Search Items",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/shop/list?search=laptop gaming",
+							"host": ["{{base_url}}"],
+							"path": ["shop", "list"],
+							"query": [
+								{
+									"key": "search",
+									"value": "laptop gaming",
+									"description": "Search terms (searches name, description, category)"
+								}
+							]
+						},
+						"description": "Search items by keywords. Searches in name, description, and category fields."
+					}
+				},
+				{
+					"name": "Filter by Category",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/shop/list?category=Electronics",
+							"host": ["{{base_url}}"],
+							"path": ["shop", "list"],
+							"query": [
+								{
+									"key": "category",
+									"value": "Electronics",
+									"description": "Filter by category"
+								}
+							]
+						},
+						"description": "Filter items by category"
+					}
+				},
+				{
+					"name": "Filter by Price Range",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/shop/list?min_price=10&max_price=100",
+							"host": ["{{base_url}}"],
+							"path": ["shop", "list"],
+							"query": [
+								{
+									"key": "min_price",
+									"value": "10",
+									"description": "Minimum price"
+								},
+								{
+									"key": "max_price",
+									"value": "100",
+									"description": "Maximum price"
+								}
+							]
+						},
+						"description": "Filter items by price range"
+					}
+				},
+				{
+					"name": "Get Categories",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/shop/categories",
+							"host": ["{{base_url}}"],
+							"path": ["shop", "categories"]
+						},
+						"description": "Get all available categories"
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{base_url}}/shop/categories",
+									"host": ["{{base_url}}"],
+									"path": ["shop", "categories"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"categories\": [\"Electronics\", \"Clothing\", \"Home\", \"Accessories\"]\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Item Details",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/shop/item/1",
+							"host": ["{{base_url}}"],
+							"path": ["shop", "item", "1"]
+						},
+						"description": "Get detailed information about a specific item"
+					}
+				}
+			],
+			"description": "Public shop endpoints - no authentication required"
+		},
+		{
+			"name": "Inventory Management (Admin Only)",
+			"item": [
+				{
+					"name": "List All Inventory",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/inventory/list",
+							"host": ["{{base_url}}"],
+							"path": ["inventory", "list"]
+						},
+						"description": "Get all items in inventory with full details including quantity. Admin access required."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{admin_token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/inventory/list",
+									"host": ["{{base_url}}"],
+									"path": ["inventory", "list"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"name\": \"Laptop\",\n        \"description\": \"Gaming laptop\",\n        \"category\": \"Electronics\",\n        \"price\": 999.99,\n        \"quantity\": 10,\n        \"image_url\": null,\n        \"created_at\": \"2024-01-01T00:00:00\",\n        \"restocked_at\": \"2024-01-01T00:00:00\"\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "Create New Item",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Wireless Headphones\",\n    \"description\": \"Premium noise-cancelling wireless headphones\",\n    \"category\": \"Electronics\",\n    \"price\": 199.99,\n    \"quantity\": 25,\n    \"image_url\": \"https://example.com/headphones.jpg\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/inventory/new",
+							"host": ["{{base_url}}"],
+							"path": ["inventory", "new"]
+						},
+						"description": "Create a new item in inventory. Admin access required."
+					}
+				},
+				{
+					"name": "Update Item",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Updated Product Name\",\n    \"description\": \"Updated description\",\n    \"price\": 299.99\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/inventory/update/1",
+							"host": ["{{base_url}}"],
+							"path": ["inventory", "update", "1"]
+						},
+						"description": "Update an existing item. Only provided fields will be updated. Admin access required."
+					}
+				},
+				{
+					"name": "Restock Item",
+					"request": {
+						"method": "PATCH",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"quantity\": 50\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/inventory/restock/1",
+							"host": ["{{base_url}}"],
+							"path": ["inventory", "restock", "1"]
+						},
+						"description": "Add quantity to existing item stock. Admin access required."
+					}
+				},
+				{
+					"name": "View All Orders",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/inventory/orders",
+							"host": ["{{base_url}}"],
+							"path": ["inventory", "orders"]
+						},
+						"description": "View all customer orders with user information. Admin access required."
+					}
+				},
+				{
+					"name": "Filter Orders",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/inventory/orders?item_id=1&min_total=50&max_total=500&user_email=john",
+							"host": ["{{base_url}}"],
+							"path": ["inventory", "orders"],
+							"query": [
+								{
+									"key": "item_id",
+									"value": "1",
+									"description": "Filter by specific item"
+								},
+								{
+									"key": "min_total",
+									"value": "50",
+									"description": "Minimum order total"
+								},
+								{
+									"key": "max_total",
+									"value": "500",
+									"description": "Maximum order total"
+								},
+								{
+									"key": "user_email",
+									"value": "john",
+									"description": "Filter by user email (partial match)"
+								}
+							]
+						},
+						"description": "Filter orders by various criteria. Admin access required."
+					}
+				},
+				{
+					"name": "Get Revenue Stats",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/inventory/revenue",
+							"host": ["{{base_url}}"],
+							"path": ["inventory", "revenue"]
+						},
+						"description": "Get total revenue and order statistics. Admin access required."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{admin_token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/inventory/revenue",
+									"host": ["{{base_url}}"],
+									"path": ["inventory", "revenue"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"total_revenue\": 2499.75,\n    \"completed_orders\": 15\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Stock Alerts",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{admin_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/inventory/alerts?threshold=5",
+							"host": ["{{base_url}}"],
+							"path": ["inventory", "alerts"],
+							"query": [
+								{
+									"key": "threshold",
+									"value": "5",
+									"description": "Stock threshold for alerts (default: 5)"
+								}
+							]
+						},
+						"description": "Get alerts for items with low stock. Admin access required."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{admin_token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/inventory/alerts?threshold=5",
+									"host": ["{{base_url}}"],
+									"path": ["inventory", "alerts"],
+									"query": [
+										{
+											"key": "threshold",
+											"value": "5"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"alerts\": [\n        {\n            \"item_id\": 3,\n            \"item_name\": \"Phone Case\",\n            \"current_quantity\": 2,\n            \"alert_level\": \"warning\",\n            \"message\": \"Low stock: only 2 left\"\n        },\n        {\n            \"item_id\": 5,\n            \"item_name\": \"Keyboard\",\n            \"current_quantity\": 0,\n            \"alert_level\": \"critical\",\n            \"message\": \"Out of stock\"\n        }\n    ]\n}"
+						}
+					]
+				}
+			],
+			"description": "Inventory management endpoints - admin authentication required"
+		},
+		{
+			"name": "Cart Management (User Only)",
+			"item": [
+				{
+					"name": "Add Item to Cart",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"item_id\": 1,\n    \"quantity\": 2\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/cart/add",
+							"host": ["{{base_url}}"],
+							"path": ["cart", "add"]
+						},
+						"description": "Add an item to the user's cart. User authentication required."
+					}
+				},
+				{
+					"name": "Get Cart Info",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/cart/info",
+							"host": ["{{base_url}}"],
+							"path": ["cart", "info"]
+						},
+						"description": "Get current cart contents and total price. User authentication required."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{user_token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/cart/info",
+									"host": ["{{base_url}}"],
+									"path": ["cart", "info"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "{\n    \"items\": [\n        {\n            \"id\": 1,\n            \"item_id\": 1,\n            \"quantity\": 2,\n            \"added_at\": \"2024-01-01T12:00:00\",\n            \"item\": {\n                \"id\": 1,\n                \"name\": \"Laptop\",\n                \"description\": \"Gaming laptop\",\n                \"category\": \"Electronics\",\n                \"price\": 999.99,\n                \"image_url\": null\n            }\n        }\n    ],\n    \"total_price\": 1999.98\n}"
+						}
+					]
+				},
+				{
+					"name": "Remove Item from Cart",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/cart/remove/1",
+							"host": ["{{base_url}}"],
+							"path": ["cart", "remove", "1"]
+						},
+						"description": "Remove an item from the cart by item ID. User authentication required."
+					}
+				},
+				{
+					"name": "Checkout Cart",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"shipping_address\": \"123 Main St, City, State 12345\",\n    \"phone_number\": \"+1-555-0123\",\n    \"special_instructions\": \"Leave at front door\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/cart/checkout",
+							"host": ["{{base_url}}"],
+							"path": ["cart", "checkout"]
+						},
+						"description": "Checkout all items in cart and create an order. Clears the cart. User authentication required."
+					}
+				}
+			],
+			"description": "Shopping cart endpoints - user authentication required"
+		},
+		{
+			"name": "Order Management (User Only)",
+			"item": [
+				{
+					"name": "Get Past Orders",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/orders/past",
+							"host": ["{{base_url}}"],
+							"path": ["orders", "past"]
+						},
+						"description": "Get all past orders for the authenticated user. User authentication required."
+					},
+					"response": [
+						{
+							"name": "Success",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "Authorization",
+										"value": "Bearer {{user_token}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{base_url}}/orders/past",
+									"host": ["{{base_url}}"],
+									"path": ["orders", "past"]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [],
+							"cookie": [],
+							"body": "[\n    {\n        \"id\": 1,\n        \"total_amount\": 999.99,\n        \"status\": \"pending\",\n        \"shipping_address\": \"123 Main St, City, State 12345\",\n        \"phone_number\": \"+1-555-0123\",\n        \"special_instructions\": \"Leave at front door\",\n        \"created_at\": \"2024-01-01T12:00:00\",\n        \"order_items\": [\n            {\n                \"id\": 1,\n                \"item_id\": 1,\n                \"quantity\": 1,\n                \"price_at_time\": 999.99,\n                \"item\": {\n                    \"id\": 1,\n                    \"name\": \"Laptop\",\n                    \"description\": \"Gaming laptop\",\n                    \"category\": \"Electronics\",\n                    \"price\": 999.99,\n                    \"image_url\": null\n                }\n            }\n        ]\n    }\n]"
+						}
+					]
+				},
+				{
+					"name": "Create Direct Order",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"shipping_address\": \"456 Oak Ave, City, State 67890\",\n    \"phone_number\": \"+1-555-0456\",\n    \"special_instructions\": \"Ring doorbell\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/orders/new?item_id=1&quantity=1",
+							"host": ["{{base_url}}"],
+							"path": ["orders", "new"],
+							"query": [
+								{
+									"key": "item_id",
+									"value": "1",
+									"description": "ID of the item to order"
+								},
+								{
+									"key": "quantity",
+									"value": "1",
+									"description": "Quantity to order"
+								}
+							]
+						},
+						"description": "Create a direct order for a single item (bypasses cart). User authentication required."
+					}
+				},
+				{
+					"name": "Get Order Details",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{user_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/orders/1",
+							"host": ["{{base_url}}"],
+							"path": ["orders", "1"]
+						},
+						"description": "Get detailed information about a specific order. User authentication required."
+					}
+				}
+			],
+			"description": "Order management endpoints - user authentication required"
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		},
+		{
+			"key": "admin_token",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "user_token",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
